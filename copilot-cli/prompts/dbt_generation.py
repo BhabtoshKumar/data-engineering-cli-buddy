@@ -26,13 +26,13 @@ Format your response as:
 
 ## dbt Model SQL
 ```sql
--- models/{model_name}.sql
+-- models/{table_name}.sql
 [Generated SQL]
 ```
 
 ## dbt Model YAML
 ```yaml
--- models/{model_name}.yml
+-- models/{table_name}.yml
 [Generated YAML]
 ```
 

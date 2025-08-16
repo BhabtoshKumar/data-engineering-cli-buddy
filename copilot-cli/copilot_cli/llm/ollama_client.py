@@ -24,8 +24,7 @@ class OllamaClient:
         self.fallback_model = os.getenv("OLLAMA_FALLBACK_MODEL", "mistral:7b")
         self.base_url = base_url or os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
         
-        # Configure ollama client
-        ollama.set_host(self.base_url)
+        # Configure ollama client (base_url is handled by LangChain)
         
         # Initialize LangChain Ollama
         self.llm = Ollama(

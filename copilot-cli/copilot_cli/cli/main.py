@@ -56,22 +56,30 @@ def main(
 def sql(
     optimize: str = typer.Argument(..., help="SQL file to optimize"),
     output: str = typer.Option("rich", "--output", "-o", help="Output format (rich/json)"),
+    explain: bool = typer.Option(False, "--explain", "-e", help="Only explain, don't optimize"),
 ) -> None:
     """Optimize SQL queries using AI analysis."""
-    console.print(f"[green]SQL optimization for: {optimize}[/green]")
-    # TODO: Implement SQL optimization
-    console.print("[yellow]SQL optimization feature coming soon![/yellow]")
+    from copilot_cli.cli.commands.sql import optimize_sql, explain_sql
+    
+    if explain:
+        explain_sql(optimize, output)
+    else:
+        optimize_sql(optimize, output)
 
 
 @app.command()
 def dag(
     explain: str = typer.Argument(..., help="Airflow DAG file to explain"),
     output: str = typer.Option("rich", "--output", "-o", help="Output format (rich/json)"),
+    debug: bool = typer.Option(False, "--debug", "-d", help="Enable debug mode for detailed analysis"),
 ) -> None:
     """Explain Airflow DAGs using AI analysis."""
-    console.print(f"[green]DAG explanation for: {explain}[/green]")
-    # TODO: Implement DAG explanation
-    console.print("[yellow]DAG explanation feature coming soon![/yellow]")
+    from copilot_cli.cli.commands.dag import explain_dag, debug_dag
+    
+    if debug:
+        debug_dag(explain, output)
+    else:
+        explain_dag(explain, output)
 
 
 @app.command()
@@ -79,11 +87,16 @@ def dbt(
     generate: str = typer.Argument(..., help="Schema file to generate dbt model from"),
     save: bool = typer.Option(False, "--save", "-s", help="Save generated files"),
     output: str = typer.Option("rich", "--output", "-o", help="Output format (rich/json)"),
+    model_type: str = typer.Option("staging", "--type", "-t", help="Model type (staging/intermediate/mart)"),
+    analyze: bool = typer.Option(False, "--analyze", "-a", help="Only analyze schema, don't generate"),
 ) -> None:
     """Generate dbt models from schema files."""
-    console.print(f"[green]dbt generation for: {generate}[/green]")
-    # TODO: Implement dbt generation
-    console.print("[yellow]dbt generation feature coming soon![/yellow]")
+    from copilot_cli.cli.commands.dbt import generate_dbt_model, analyze_schema
+    
+    if analyze:
+        analyze_schema(generate, output)
+    else:
+        generate_dbt_model(generate, save, output, model_type)
 
 
 @app.command()
@@ -91,11 +104,15 @@ def schema(
     compare: str = typer.Argument(..., help="Expected schema file"),
     actual: str = typer.Argument(..., help="Actual schema file"),
     output: str = typer.Option("rich", "--output", "-o", help="Output format (rich/json)"),
+    validate: str = typer.Option(None, "--validate", "-v", help="Validate a single schema file"),
 ) -> None:
     """Compare schemas and detect drift."""
-    console.print(f"[green]Schema comparison: {compare} vs {actual}[/green]")
-    # TODO: Implement schema comparison
-    console.print("[yellow]Schema comparison feature coming soon![/yellow]")
+    from copilot_cli.cli.commands.schema import compare_schemas, validate_schema
+    
+    if validate:
+        validate_schema(validate, output)
+    else:
+        compare_schemas(compare, actual, output)
 
 
 @app.command()
